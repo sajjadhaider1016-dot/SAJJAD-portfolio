@@ -116,3 +116,7 @@ body.is-focus #filmx .fp { box-shadow: none; }
   .cb__fab::after { animation: none; }
 }
 body.is-focus #filmx .chip { filter: none !important; }
+/* phones: the cropped film sits at its slice of the full frame */
+.filmx .film video.is-crop { position: absolute; top: 0; height: 100%; object-fit: fill; }
+/* phones: no soft-edge mask on the moving video layer (costly to composite); the studio background is black anyway */
+body.is-focus .filmx .film { -webkit-mask-image: none !important; mask-image: none !important; }

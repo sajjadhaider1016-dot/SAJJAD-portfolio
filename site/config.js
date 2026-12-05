@@ -300,10 +300,11 @@ window.CONFIG = {
      build/timeline/ — frame N is at (N-1) * 0.5 s.
      --------------------------------------------------------------------- */
   film: {
-    src: "media/film.mp4?v=20261205q",
-    srcMobile: "media/film_mobile.mp4?v=20261205q",
+    src: "media/film.mp4?v=20261206b",
+    srcMobile: "media/film_mobile.mp4?v=20261206b",
     poster: "media/poster.jpg",
     aspect: 16 / 9,
+    mobileCrop: [0.08, 0.72],   // phone film covers this horizontal slice of the frame (tools/encode_upscaled.sh makes it)
     mobileBreakpoint: 760,
     placeholder: false, // the real six-clip film (46.5 s) is in site/media
 

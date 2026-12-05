@@ -321,7 +321,8 @@
   const OPEN_AT = 3.6;   // the opening starts mid-turn
   const D = { mode: "idle", idx: -1, target: 0, from: 0, t0: 0, dur: 0, cool: 0, queue: 0 };
   // a swipe made while the film is moving is kept and played right after arrival
-  const arrived = () => { if (D.queue) { const q = D.queue; D.queue = 0; D.cool = 0; step(q); } };
+  // a swipe made during a move still counts, but only after a short pause on the section it reached
+  const arrived = () => { D.arrivedAt = performance.now(); if (D.queue) { const q = D.queue; D.queue = 0; setTimeout(() => { if (D.mode === "idle") { D.cool = 0; step(q); } }, 650); } };
   const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
   function driveChapters(now) {
@@ -405,9 +406,14 @@
   }
 
   const atFilm = () => window.scrollY < 4 && !document.body.classList.contains("is-loading") && !document.body.classList.contains("lb-open");
-  function step(dir) {
-    if (D.mode !== "idle") { D.queue = dir; return true; }             // remember it for when the move ends
-    if (performance.now() < D.cool) return true;
+  // One gesture = one section. A wheel/trackpad scroll arrives as a burst of events: only the first counts,
+  // and right after arriving the section stays put for a moment so it can be read.
+  const READ_MS = 900;
+  function step(dir, src = "touch") {
+    const now = performance.now();
+    if (D.mode !== "idle") { if (src === "touch") D.queue = dir; return true; }   // a deliberate swipe during a move is kept
+    if (now < D.cool) return true;
+    if (src === "wheel" && now < (D.arrivedAt || 0) + READ_MS) return true;
     if (dir > 0) {
       if (D.idx < CH.length - 1) chapter(D.idx + 1);
       else { // last chapter: glide into the pages below
@@ -419,12 +425,18 @@
   }
 
   function bindChapters() {
+    let wheelLast = 0, wheelDir = 0, wheelArmed = true;
     window.addEventListener("wheel", (e) => {
       if (!atFilm() || e.ctrlKey) return;
       if (e.deltaY < 0 && D.idx <= 0) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       e.preventDefault(); e.stopImmediatePropagation();
-      if (Math.abs(e.deltaY) < 4) return;
-      step(e.deltaY > 0 ? 1 : -1);
+      const now = performance.now();
+      const fresh = now - wheelLast > 280 || Math.sign(e.deltaY) !== wheelDir;   // a pause or a change of direction starts a new gesture
+      wheelLast = now; wheelDir = Math.sign(e.deltaY);
+      if (fresh) wheelArmed = true;
+      if (!wheelArmed || Math.abs(e.deltaY) < 4) return;
+      wheelArmed = false;
+      step(e.deltaY > 0 ? 1 : -1, "wheel");
     }, { passive: false, capture: true });
     // Touch: a vertical swipe moves one chapter. Sideways swipes (project cards) and
     // scrolling inside a panel that has more details are left to the browser.
@@ -459,8 +471,10 @@
     }, { passive: true });
     window.addEventListener("keydown", (e) => {
       if (!atFilm() || e.target.closest?.("input, textarea, select")) return;
-      if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); step(1); }
-      if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); }
+      const k = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
+      if (!k) return;
+      e.preventDefault();
+      if (!e.repeat) step(k, "wheel");                      // holding a key doesn't race through the film
     });
     // chapter guide
     const nav = document.createElement("nav");
@@ -542,7 +556,13 @@
     LD.real = 0; LD.done = false;
     if (!LD.raf) LD.raf = requestAnimationFrame(loaderTick);
     const src = filmSrc();
-    video.poster = F.poster;
+    // phones get a film cropped to the part of the frame a portrait screen shows (sharper for the same size);
+    // the video sits inside the full-frame box at that position, so everything aimed at the frame still lines up
+    const crop = window.innerWidth <= F.mobileBreakpoint && F.mobileCrop;
+    if (crop) {
+      video.classList.add("is-crop");
+      video.style.left = `${crop[0] * 100}%`; video.style.width = `${(crop[1] - crop[0]) * 100}%`;
+    } else video.poster = F.poster;
     const ctrl = new AbortController(); LD.abort = ctrl;
     // Phones load the small phone film (≈3 MB) completely first, so sped-up playback never waits on
     // mobile data. Desktop streams (the browser buffers the whole film as it plays).
