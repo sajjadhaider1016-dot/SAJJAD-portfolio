@@ -322,6 +322,13 @@
     if (D.mode === "play") {
       const t = video.currentTime;
       // safety net: if playback got paused or stalled, finish the move by seeking instead
+      // slow network: if playback stalls while buffering, finish the move by jumping instead of waiting forever
+      if (t > D.lastT + 0.01) { D.lastT = t; D.lastMove = now; }
+      else if (now - (D.lastMove || D.t0) > 1200) {
+        video.pause(); video.playbackRate = 1;
+        D.mode = "seek"; D.from = t; D.t0 = now; D.dur = 500; D.lastMove = 0;
+        return;
+      }
       if (video.paused && !video.ended && now - D.t0 > 250) {
         D.mode = "seek"; D.from = t; D.t0 = now; D.dur = Math.max(600, (D.target - t) / Math.max(1, video.playbackRate) * 1000);
         video.playbackRate = 1;
@@ -354,7 +361,7 @@
       const phone = L.focus;
       const want = opts.duration || (phone ? Math.min(2.0, Math.max(1.1, (to - from) / 5)) : Math.min(3.0, Math.max(1.6, (to - from) / 3.2)));
       video.playbackRate = Math.min(phone ? 8 : 5, Math.max(1, (to - from) / want));
-      D.mode = "play"; D.target = to; D.t0 = performance.now();
+      D.mode = "play"; D.target = to; D.t0 = performance.now(); D.lastT = from; D.lastMove = D.t0;
       const pr = video.play(); if (pr && pr.catch) pr.catch(() => { D.mode = "seek"; D.from = from; D.t0 = performance.now(); D.dur = 1500; });
     } else {
       video.pause();

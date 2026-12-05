@@ -300,8 +300,8 @@ window.CONFIG = {
      build/timeline/ — frame N is at (N-1) * 0.5 s.
      --------------------------------------------------------------------- */
   film: {
-    src: "media/film.mp4?v=20261205m",
-    srcMobile: "media/film_mobile.mp4?v=20261205m",
+    src: "media/film.mp4?v=20261205n",
+    srcMobile: "media/film_mobile.mp4?v=20261205n",
     poster: "media/poster.jpg",
     aspect: 16 / 9,
     mobileBreakpoint: 760,
