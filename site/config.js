@@ -90,6 +90,9 @@ window.CONFIG = {
         description: "Collaborative document editor with authentication, document sharing, rich-text editing, autosave, TXT/Markdown import, and PostgreSQL.",
         stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "TipTap", "PostgreSQL"], image: "assets/projects/docedit.jpg",
         live: "https://docedit-submission.vercel.app/", github: "https://github.com/sajjadhaider1016-dot/docedit-submission" },
+      { name: "Studio B DTLA", cat: "Real Estate & Property", meta: "Client website · studiobdtla.com", featured: true,
+        description: "The public website for a Los Angeles residential and commercial property-management company: services, available rentals, locations, rent payments and maintenance requests, plus a separate local AI property-monitoring agent.",
+        stack: ["Web development", "WordPress", "AI automation"], image: "assets/projects/studiobdtla.jpg", live: "https://studiobdtla.com/", liveLabel: "Visit studiobdtla.com" },
       { name: "Customer Support AI Copilot", cat: "AI & Machine Learning", meta: "AI customer support · 2025–2026", featured: true,
         description: "A Grok-powered support copilot that classifies intent and priority, reads sentiment, drafts a reply, suggests next steps, and flags cases for human escalation.",
         stack: ["Python", "Flask", "Grok API", "Llama"], github: "https://github.com/sajjadhaider1016-dot/Customer-Support-AI-Grok" },
@@ -99,9 +102,6 @@ window.CONFIG = {
       { name: "Property Monitoring Agent", cat: "AI & Machine Learning", meta: "Local AI agent · Studio B DTLA", featured: true,
         description: "A local agent built for Studio B DTLA that checks incoming property listings, extracts relevant details, and organizes daily property updates.",
         stack: ["Python", "AI agents", "Automation"] },
-      { name: "Studio B DTLA", cat: "Real Estate & Property", meta: "Client project · Web + AI automation", featured: true,
-        description: "A public website and a separate local AI property-monitoring agent for a Los Angeles real estate and property-management business.",
-        stack: ["Web development", "AI automation"], live: "https://studiobdtla.com/", liveLabel: "Visit website" },
       { name: "China Vibes", cat: "Product & Business", meta: "Consumer electronics · Co-founder",
         description: "A consumer-electronics business focused on wireless audio products and its online storefront.",
         stack: ["E-commerce", "Brand operations"], github: "https://github.com/sajjadhaider1016-dot/China-Vibes" },
@@ -300,8 +300,8 @@ window.CONFIG = {
      build/timeline/ — frame N is at (N-1) * 0.5 s.
      --------------------------------------------------------------------- */
   film: {
-    src: "media/film.mp4?v=20261206b",
-    srcMobile: "media/film_mobile.mp4?v=20261206b",
+    src: "media/film.mp4?v=20261206c",
+    srcMobile: "media/film_mobile.mp4?v=20261206c",
     poster: "media/poster.jpg",
     aspect: 16 / 9,
     mobileCrop: [0.08, 0.72],   // phone film covers this horizontal slice of the frame (tools/encode_upscaled.sh makes it)
