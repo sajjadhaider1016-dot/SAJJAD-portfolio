@@ -1,0 +1,4 @@
+# deploy only the site/ folder (the project's root directory)
+/*
+!/site
+/site/node_modules

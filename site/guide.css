@@ -1,0 +1,135 @@
+/* =====================================================================
+   GUIDE THEME — exactly the spec from AI_Character_Portfolio_Visual_Guide.pdf:
+   black #000, text #f5efe7, muted #a39b91, accent #ff9a4d (the rim light),
+   headings Anton, body Inter, glass panels rgba(16,12,9,.62) with blur.
+   Loaded last.
+   ===================================================================== */
+:root {
+  --bg: #000000; --bg-2: #0b0907; --text: #f5efe7; --muted: #a39b91; --soft: #d6cec3;
+  --line: rgba(245, 239, 231, 0.1); --edge: rgba(245, 239, 231, 0.18);
+  --accent: #ff9a4d; --accent-2: #ffb877; --accent-ink: #140a02; --accent-glow: rgba(255, 154, 77, 0.2);
+  --grad: linear-gradient(100deg, #ffb877 0%, #ff9a4d 55%, #ff8a3d 100%);
+  --grad-edge: linear-gradient(140deg, rgba(255, 154, 77, 0.45), rgba(255, 154, 77, 0.08) 45%, rgba(245, 239, 231, 0.05) 75%);
+  --glass: rgba(16, 12, 9, 0.62); --card: #0d0a08;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-display: 400; --name-track: 0.005em; --h2-track: 0.01em;
+}
+body { font-family: var(--sans); letter-spacing: 0; }
+
+/* Anton headings: uppercase, tight line height, no fake bold */
+.h2, .filmx .intro__name, .contact__title, .counters b, .filmx .cap__t,
+.prow__name, .srow__head h3, .erow h3, .footer__brand, .cform__title, .edu b, .cert-card__body b {
+  font-family: var(--display) !important; font-weight: 400 !important; text-transform: uppercase; font-style: normal !important;
+}
+.h2 { font-size: clamp(34px, 3.8vw, 60px); line-height: 1; letter-spacing: 0.01em; }
+.filmx .intro__name { font-size: clamp(64px, 8vw, 128px); line-height: 0.9; letter-spacing: 0.005em; }
+.filmx .intro__name .accent { background: none; color: var(--accent); }
+.filmx .intro__hi { font-family: var(--sans); font-style: normal; color: var(--muted); }
+.filmx .cap__t { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.08; letter-spacing: 0.01em; }
+.contact__title { font-size: clamp(40px, 4.4vw, 72px); line-height: 0.98; letter-spacing: 0.01em; }
+.contact__title em, .h2 em { font-family: var(--display); font-style: normal; background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
+.counters b { font-size: clamp(44px, 4.4vw, 68px); letter-spacing: 0.01em; background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
+.prow__name { font-size: clamp(20px, 1.8vw, 28px); letter-spacing: 0.02em; }
+.prow:hover .prow__name, .prow.is-open .prow__name { background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
+.srow__head h3 { font-size: clamp(22px, 2.1vw, 32px); letter-spacing: 0.02em; }
+.srow:hover h3, .srow.is-open h3 { color: var(--accent); }
+.erow h3 { font-size: clamp(19px, 1.6vw, 24px); letter-spacing: 0.02em; }
+.edu b { font-size: clamp(18px, 1.5vw, 22px); letter-spacing: 0.02em; }
+.cform__title { font-size: 24px; letter-spacing: 0.02em; }
+.footer__brand { font-size: 22px; letter-spacing: 0.04em; }
+.statement__text { font-family: var(--sans); font-weight: 500; letter-spacing: -0.02em; }
+.statement__text .sw.hl, .statement__text .sw.hl.on { background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
+
+/* buttons + chips in the guide's amber */
+.btn--accent, .filmx .btn--accent { background: var(--accent); color: var(--accent-ink); box-shadow: 0 12px 36px -14px rgba(255, 154, 77, 0.8); }
+.btn--accent:hover { color: var(--accent-ink); background: #ffb173; }
+.nav__brand { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 17px; }
+.nav__brand i, .footer__brand i { background: var(--accent); box-shadow: 0 0 12px rgba(255, 154, 77, 0.8); }
+.nav__cta:hover { background: var(--accent); color: var(--accent-ink); }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.22em; font-size: 11px; font-weight: 600; }
+.eyebrow::before { background: var(--accent); box-shadow: 0 0 10px rgba(255, 154, 77, 0.8); }
+.filmx .cap__k { color: var(--accent); text-transform: uppercase; letter-spacing: 0.22em; font-size: 11px; font-weight: 600; }
+
+/* glass panels as in the guide */
+.cform { background: rgba(16, 12, 9, 0.62) padding-box, var(--grad-edge) border-box; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: none; }
+.after { background: radial-gradient(60% 40% at 85% 0%, rgba(255, 154, 77, 0.07), transparent 70%), radial-gradient(60% 30% at 0% 60%, rgba(255, 154, 77, 0.05), transparent 70%), #000; }
+.after::before { display: none; }
+.footer { background: #000; }
+.filmx .stage, .filmx .film::before { background: #000; }
+.filmx .film::before { background: radial-gradient(40% 48% at 50% 30%, rgba(255, 154, 77, 0.10), transparent 70%), #000; }
+
+/* ---------- certificate previews ---------- */
+.creds__label--certs { margin-top: clamp(48px, 7vh, 72px); }
+.certgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin-top: 22px; }
+.cert-card { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); transition: border-color 0.4s, transform 0.5s var(--ease); }
+.cert-card:hover { border-color: rgba(255, 154, 77, 0.45); transform: translateY(-3px); }
+.cert-card__thumb { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #f4f1ea; cursor: zoom-in; }
+.cert-card__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.8s var(--ease); }
+.cert-card:hover .cert-card__thumb img { transform: scale(1.04); }
+.cert-card__ph { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 20px; text-align: left; color: #1c1712;
+  background: linear-gradient(135deg, #fbf7f0, #efe6d8); border: 6px solid #fff; box-shadow: inset 0 0 0 1px #d9cdb9; }
+.cert-card__ph em { font-style: normal; font: 600 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: #b4561c; }
+.cert-card__ph b { font: 400 20px/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.cert-card__ph small { font-size: 11px; color: #7a6d5d; }
+.cert-card__zoom { position: absolute; right: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px; font: 500 11.5px/1 var(--sans); color: #fff; background: rgba(0, 0, 0, 0.65);
+  opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.4s var(--ease); }
+.cert-card:hover .cert-card__zoom, .cert-card__thumb:focus-visible .cert-card__zoom { opacity: 1; transform: none; }
+.cert-card__body { display: grid; gap: 6px; padding: 14px 16px 16px; }
+.cert-card__issuer { font-size: 12px; color: var(--muted); }
+.cert-card__body b { font-size: 16px; line-height: 1.15; letter-spacing: 0.02em; }
+.cert-card__body a { font-size: 13px; color: var(--accent); width: max-content; }
+.cert-card__body a:hover { text-decoration: underline; }
+.cert-card__id { font-size: 11.5px; color: var(--muted); word-break: break-all; }
+
+/* lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 5vh 4vw; background: rgba(0, 0, 0, 0.86);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.3s ease; }
+.lightbox.on { opacity: 1; }
+.lightbox__fig { margin: 0; max-width: min(1100px, 92vw); display: grid; gap: 14px; transform: scale(0.97); transition: transform 0.4s var(--ease); }
+.lightbox.on .lightbox__fig { transform: none; }
+.lightbox__fig img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: 10px; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9); background: #fff; }
+.lightbox__fig figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; color: var(--soft); font-size: 14px; }
+.lightbox__fig figcaption b { font: 400 20px/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--text); }
+.lightbox__fig figcaption a { color: var(--accent); margin-left: auto; }
+.lightbox__close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; color: var(--text); border: 1px solid var(--edge); }
+.lightbox__close:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+body.lb-open { overflow: hidden; }
+
+/* slim footer */
+.footer__grid--slim { grid-template-columns: 1.4fr 2fr 1fr; align-items: start; padding: clamp(36px, 6vh, 60px) 0; }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.footer__nav a { font-size: 14.5px; color: var(--soft); transition: color 0.3s; }
+.footer__nav a:hover { color: var(--accent); }
+.footer__meta-col { text-align: right; }
+.footer__meta-col .footer__meta:first-child { margin-top: 0; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 860px) {
+  .h2 { font-size: clamp(32px, 9vw, 44px); }
+  .filmx .intro__name { font-size: clamp(56px, 17vw, 84px); }
+  .filmx .cap__t { font-size: clamp(22px, 6.4vw, 28px); }
+  .contact__title { font-size: clamp(38px, 11vw, 52px); }
+  .counters b { font-size: 44px; }
+  .certgrid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cert-card__body { padding: 10px 12px 12px; }
+  .cert-card__body b { font-size: 14px; }
+  .cert-card__zoom { opacity: 1; transform: none; }
+  .footer__grid--slim { grid-template-columns: 1fr; gap: 24px; }
+  .footer__meta-col { text-align: left; }
+  .lightbox__fig figcaption a { margin-left: 0; }
+}
+@media (max-width: 420px) { .certgrid { grid-template-columns: 1fr 1fr; } .cert-card__ph b { font-size: 15px; } }
+.lightbox[hidden] { display: none !important; }
+@media (max-width: 860px) {
+  .nav__links { background: #000 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav__links a { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 40px; color: var(--text); }
+  .nav__links a:hover, .nav__links a.is-active { color: var(--accent); }
+  .nav__links a::after { display: none; }
+}
+@media (max-width: 860px) {
+  .nav__links { top: 0; left: 0; right: auto; bottom: auto; width: 100vw; height: 100svh; }
+  body.menu-open .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; border-bottom-color: transparent; }
+}
+.nav__m-only { display: none; }
+@media (max-width: 860px) { .nav__m-only { display: block; } }

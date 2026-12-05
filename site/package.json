@@ -1,0 +1,9 @@
+{
+  "name": "sajjad-haider-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Static portfolio + one serverless function (api/chat.js) for the AI assistant.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

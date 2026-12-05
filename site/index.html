@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sajjad Haider — AI Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" content="Sajjad Haider builds intelligent digital products: AI-powered applications, document intelligence, AI assistants, automation workflows and modern web apps.">
+  <meta name="author" content="Sajjad Haider">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <!-- Replace https://your-domain.vercel.app with the real address after the first deploy -->
+  <link rel="canonical" href="https://your-domain.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sajjad Haider — AI Engineer &amp; Full-Stack Developer">
+  <meta property="og:description" content="Building Intelligent Digital Products.">
+  <meta property="og:url" content="https://your-domain.vercel.app/">
+  <meta property="og:image" content="https://your-domain.vercel.app/media/loops/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261205l">
+  <link rel="stylesheet" href="themes.css?v=20261205l">
+  <link rel="stylesheet" href="film.css?v=20261205l">
+  <link rel="stylesheet" href="aurora.css?v=20261205l">
+  <link rel="stylesheet" href="guide.css?v=20261205l">
+  <link rel="stylesheet" href="sections.css?v=20261205l">
+  <link rel="stylesheet" href="filmpanels.css?v=20261205l">
+  <link rel="stylesheet" href="chat.css?v=20261205l">
+  <link rel="stylesheet" href="mobile.css?v=20261205l">
+  <link rel="stylesheet" href="certfx.css?v=20261205l">
+  <link rel="stylesheet" href="projfx.css?v=20261205l">
+  <link rel="preload" href="media/poster.jpg" as="image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Sajjad Haider","jobTitle":"AI Engineer · Full-Stack Developer","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://github.com/sajjadhaider1016-dot","https://www.linkedin.com/in/sajjadhaider56/"]}
+  </script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- LOADER: counter, then the curtain lifts -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__name"><span data-c="person.firstName"></span> <span data-c="person.lastName"></span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div><div class="loader__count" id="loaderCount">0</div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#home"><i></i><span data-c="person.firstName"></span>&nbsp;<span data-c="person.lastName"></span></a>
+    <nav class="nav__links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#education">Certificates</a><a href="#contact" class="nav__m-only">Contact</a>
+    </nav>
+    <a class="nav__cta" href="#contact"><span>Let's talk</span></a>
+    <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i></i><i></i></button>
+  </header>
+
+  <main id="content">
+
+    <!-- 1 · SCROLL FILM: plays forward/backward with the scrollbar, sections appear on his moves -->
+    <div class="filmx" id="filmx">
+      <div class="stage" aria-hidden="true">
+        <div class="film" id="film">
+          <video id="video" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+        </div>
+        <svg class="frame" id="frame" aria-hidden="true"><path id="frameGlow" pathLength="1"></path><path id="framePath" pathLength="1"></path></svg>
+      </div>
+      <div class="panels" id="home">
+        <section class="panel panel--intro" id="f-home" aria-labelledby="introName">
+          <p class="intro__hi">Hi, I'm</p>
+          <h1 class="intro__name" id="introName">
+            <span class="line" data-c="person.firstName"></span>
+            <span class="line accent" data-c="person.lastName"></span>
+          </h1>
+          <p class="intro__role" data-c="person.role"></p>
+          <p class="intro__headline" data-c="person.headline"></p>
+          <p class="intro__status"><i class="dot"></i><span data-c="person.location"></span> · <span data-c="person.status"></span></p>
+        </section>
+        <section class="panel panel--about fp" id="f-about" aria-label="About">
+          <p class="eyebrow">01 — About</p>
+          <h2 class="fp__title" data-c="about.title"></h2>
+          <p class="fp__lead" id="fAboutBody"></p>
+          <ul class="fp__stats" id="fAboutStats"></ul>
+          <ul class="fp__chips" id="fAboutInterests"></ul>
+        </section>
+        <section class="panel panel--work fp" id="f-work" aria-label="Selected projects">
+          <div class="fp__head"><p class="eyebrow">02 — Work</p><h2 class="fp__title">Selected projects</h2></div>
+          <ul class="cards fcards" id="fCards"></ul>
+          <a class="fp__more" href="#work">See all 14 projects <span aria-hidden="true">↓</span></a>
+        </section>
+        <section class="panel panel--skills fp" id="f-skills" aria-label="Skills">
+          <p class="eyebrow">03 — Skills</p>
+          <h2 class="fp__title" data-c="skills.title"></h2>
+          <div class="skill-groups" id="fSkillGroups"></div>
+        </section>
+        <section class="panel panel--resume fp" id="f-resume" aria-label="Résumé">
+          <article class="paper fpaper" id="fPaper">
+            <div class="fpaper__top"><p class="eyebrow">04 — Résumé</p><a class="fpaper__dl" id="fResumeBtn" href="#">Download PDF <span aria-hidden="true">↓</span></a></div>
+            <div class="paper__cols">
+              <div><h3>Education</h3><ul class="ftl" id="fResumeEdu"></ul></div>
+              <div><h3>Achievements</h3><ul class="paper__ach" id="fResumeAch"></ul>
+                   <a class="fpaper__more" href="#experience">Full experience timeline ↓</a></div>
+            </div>
+          </article>
+        </section>
+        <section class="panel panel--contact fp" id="f-contact" aria-label="Contact">
+          <p class="eyebrow">05 — Contact</p>
+          <h2 class="fp__title fp__title--xl" id="fContactTitle"></h2>
+          <p class="fp__lead" data-c="contact.blurb"></p>
+          <div class="fp__ctas">
+            <a class="btn btn--accent" href="#contact"><span>Send a message</span> <b aria-hidden="true">→</b></a>
+            <a class="btn" id="fContactEmail" href="#">Email me</a>
+          </div>
+        </section>
+      </div>
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span>Scroll to continue</span><i></i></div>
+      <div class="track" id="track" aria-hidden="true"></div>
+    </div>
+
+    <div class="after">
+    <!-- 2 · STATEMENT: words light up as you scroll -->
+
+
+
+    <!-- 4 · ALL PROJECTS: hover list with a floating preview -->
+    <section class="plist" id="work">
+      <header class="sec-head">
+        <p class="eyebrow">More work</p>
+        <h2 class="h2">More projects</h2>
+        <p class="sec-head__intro" id="moreIntro"></p>
+        <div class="filters" id="filters" role="tablist" aria-label="Filter projects"></div>
+      </header>
+      <ol class="plist__rows" id="plistRows"></ol>
+      <div class="preview" id="preview" aria-hidden="true"><div class="preview__inner" id="previewInner"></div></div>
+    </section>
+    <!-- 6 · SERVICES: expanding rows -->
+    <section class="services" id="services">
+      <header class="sec-head sec-head--split">
+        <div><p class="eyebrow">Services</p><h2 class="h2">What I can<br>build for you.</h2></div>
+        <p class="sec-head__intro" data-c="services.intro"></p>
+      </header>
+      <ul class="srows" id="srows"></ul>
+    </section>
+
+    <!-- 7 · EXPERIENCE -->
+    <section class="exp" id="experience">
+      <header class="sec-head sec-head--split">
+        <div><p class="eyebrow">Experience</p><h2 class="h2" data-c="experience.title"></h2></div>
+        <p class="sec-head__intro" data-c="experience.intro"></p>
+      </header>
+      <ol class="erows" id="erows"></ol>
+    </section>
+
+
+
+    <!-- 9 · EDUCATION · CREDENTIALS · RECOGNITION -->
+    <section class="creds" id="education">
+      <header class="sec-head"><p class="eyebrow">Credentials</p><h2 class="h2">Certificates</h2></header>
+      <p class="creds__count">Verified courses <span id="certCount"></span> · click a certificate to preview it</p>
+      <ul class="certgrid" id="certs"></ul>
+    </section>
+
+    <!-- 10 · CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <div class="contact__copy">
+          <p class="eyebrow">Contact</p>
+          <h2 class="contact__title">Get in <em>touch</em></h2>
+          <p class="contact__blurb">Send a message with the form, or reach me directly. I reply within a day or two.</p>
+          <a class="contact__mail" id="contactMail" href="#"></a>
+          <ul class="contact__links" id="contactLinks"></ul>
+          <a class="btn" id="resumeBtn" href="#"><span>Download résumé</span> <b aria-hidden="true">↓</b></a>
+        </div>
+        <form class="cform" id="contactForm" novalidate>
+          <p class="cform__title">Send a message</p>
+          <div class="cform__row">
+            <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></label>
+          </div>
+          <label class="field"><span>What's it about?</span>
+            <select name="topic">
+              <option>Project or product build</option><option>AI / automation work</option><option>Job or internship</option><option>Something else</option>
+            </select>
+          </label>
+          <label class="field"><span>Message</span><textarea name="message" rows="5" required placeholder="Tell me a little about what you're building…"></textarea></label>
+          <input class="cform__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cform__foot">
+            <button type="submit" class="btn btn--accent btn--lg" id="cformBtn"><span>Send message</span> <b aria-hidden="true">→</b></button>
+            <p class="cform__status" id="cformStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="pmodal__box">
+      <button class="pmodal__close" id="pmClose" type="button" aria-label="Close">×</button>
+      <div class="pmodal__media" id="pmMedia"></div>
+      <div class="pmodal__body">
+        <div><p class="pmodal__meta" id="pmMeta"></p><h3 id="pmTitle"></h3><p class="pmodal__desc" id="pmDesc"></p></div>
+        <div class="pmodal__side"><div><h4>Built with</h4><ul class="tags" id="pmStack"></ul></div><div><h4>Links</h4><div class="pmodal__links" id="pmLinks"></div></div></div>
+      </div>
+      <div class="pmodal__nav"><button type="button" id="pmPrev">← Previous</button><button type="button" id="pmNext">Next →</button></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate preview" hidden>
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <figure class="lightbox__fig"><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+  </div>
+
+  <footer class="footer footer--pro" id="footer">
+    <div class="fmin">
+      <div class="fmin__brand">
+        <a class="footer__brand" href="#home"><i></i><span data-c="person.firstName"></span>&nbsp;<span data-c="person.lastName"></span></a>
+        <p class="footer__tag">AI engineer &amp; full-stack developer.</p>
+      </div>
+      <nav class="fmin__nav" aria-label="Footer">
+        <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#education">Certificates</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="fmin__contact">
+        <ul class="icons icons--brand" id="footerIcons" aria-label="Social links"></ul>
+      </div>
+    </div>
+
+    <div class="footer__row">
+      <span>© <span id="year"></span> Sajjad Haider. All rights reserved.</span>
+      <span class="fpro__made"><span data-c="person.location"></span> · <b id="localTime">--:--</b> PKT</span>
+      <button class="footer__top" id="toTop" type="button">Back to top <span aria-hidden="true">↑</span></button>
+    </div>
+  </footer>
+
+  <script src="config.js?v=20261205l"></script>
+  <script src="app.js?v=20261205l"></script>
+  <script src="film.js?v=20261205l"></script>
+  <script src="swipe.js?v=20261205l"></script>
+  <script src="certfx.js?v=20261205l"></script>
+  <script src="projfx.js?v=20261205l"></script>
+  <script src="chat.js?v=20261205l"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* =====================================================================
+   SWIPE CAROUSELS + PHONE DETAILS
+   Loaded last: overrides the compact phone rules so every detail is
+   readable (panels scroll), and project cards swipe left / right.
+   ===================================================================== */
+
+/* ---------- swipe controls (shared) ---------- */
+.swipe-ui { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+.swipe-ui[hidden] { display: none !important; }
+.swipe-ui__btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--text); border: 1px solid rgba(245, 239, 231, 0.18);
+  background: rgba(245, 239, 231, 0.03); transition: background 0.25s, color 0.25s, border-color 0.25s, opacity 0.25s; }
+.swipe-ui__btn svg { width: 18px; height: 18px; }
+.swipe-ui__btn:hover:not(:disabled) { background: var(--accent); color: #140a02; border-color: var(--accent); }
+.swipe-ui__btn:disabled { opacity: 0.3; cursor: default; }
+.swipe-ui__dots { display: flex; gap: 7px; }
+.swipe-ui__dots button { width: 7px; height: 7px; padding: 0; border-radius: 999px; background: rgba(245, 239, 231, 0.25); transition: width 0.35s var(--ease), background 0.35s; }
+.swipe-ui__dots button[aria-selected="true"] { width: 22px; background: var(--accent); }
+
+/* ---------- More projects: one swipeable row ---------- */
+.plist__rows { display: flex !important; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 8px 2px 10px; margin: -8px -2px 0; cursor: grab; }
+.plist__rows::-webkit-scrollbar { display: none; }
+.plist__rows.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.plist__rows.is-dragging * { pointer-events: none; }
+.plist__rows > .pc { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
+.plist__rows > .pc:hover { transform: translateY(-4px); }
+@media (max-width: 1080px) { .plist__rows > .pc { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 860px) {
+  .plist__rows { gap: 12px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .plist__rows > .pc { flex-basis: 84%; }
+  .pc__desc { -webkit-line-clamp: 4; }
+  /* filters: one swipeable line instead of a tall wrapped block */
+  .filters { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 0 20px 4px; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { flex: none; }
+}
+
+/* ---------- film cards: desktop keeps the 3-up fly-in; no carousel controls ---------- */
+body:not(.is-focus) #filmx .swipe-ui { display: none; }
+
+/* =====================================================================
+   PHONES — full details, scrollable panels, swipeable project cards
+   ===================================================================== */
+body.is-focus #filmx .fp {
+  max-height: 52svh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 16px 16px 18px; bottom: 10px; left: 10px !important; right: 10px !important; border-radius: 18px;
+  background: rgba(10, 8, 6, 0.9) !important; scrollbar-width: thin; scrollbar-color: rgba(255, 154, 77, 0.5) transparent;
+}
+body.is-focus #filmx .fp::-webkit-scrollbar { width: 3px; }
+body.is-focus #filmx .fp::-webkit-scrollbar-thumb { background: rgba(255, 154, 77, 0.5); border-radius: 3px; }
+body.is-focus #filmx .fp .eyebrow { margin-bottom: 8px; }
+body.is-focus #filmx .fp__title { font-size: clamp(24px, 7vw, 30px); }
+
+/* everything readable again */
+body.is-focus #filmx .fp__lead,
+body.is-focus #filmx .panel--about .fp__lead,
+body.is-focus #filmx .panel--contact .fp__lead { display: block !important; -webkit-line-clamp: unset; overflow: visible; font-size: 14px; line-height: 1.6; margin-top: 10px; }
+body.is-focus #filmx .fp__chips { display: flex !important; margin-top: 12px; }
+body.is-focus #filmx .fp__stats { margin-top: 14px; }
+body.is-focus #filmx .fp__stats li { padding: 10px; }
+body.is-focus #filmx .fp__stats b { font-size: 24px; }
+
+/* Work: swipeable cards with description, stack and links */
+body.is-focus #filmx .panel--work { overflow-x: hidden; }
+body.is-focus #filmx .fcards { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x;
+  gap: 10px; margin: 12px -16px 0; padding: 0 16px 4px; scroll-padding-inline: 16px; scrollbar-width: none; perspective: none; }
+body.is-focus #filmx .fcards .card { flex: 0 0 86% !important; scroll-snap-align: start; transform: none !important; transition: opacity 0.5s var(--ease); }
+body.is-focus #filmx .fcards .card__media { aspect-ratio: 16 / 8; }
+body.is-focus #filmx .fcards .card__body { padding: 12px 14px 14px; gap: 6px; }
+body.is-focus #filmx .fcards .card__tag, body.is-focus #filmx .fcards .card__links, body.is-focus #filmx .fcards .card__note,
+body.is-focus #filmx .fcards .card p, body.is-focus #filmx .fcards .card .stack { display: revert !important; }
+body.is-focus #filmx .fcards .card .stack { display: flex !important; flex-wrap: wrap; gap: 5px; }
+body.is-focus #filmx .fcards .card .card__links { display: flex !important; flex-wrap: wrap; gap: 6px; }
+body.is-focus #filmx .fcards .card p { font-size: 13px; line-height: 1.5; -webkit-line-clamp: 4; display: -webkit-box !important; }
+body.is-focus #filmx .fcards .card h3 { font-size: 20px; }
+body.is-focus #filmx .panel--work .swipe-ui { margin-top: 10px; gap: 10px; }
+body.is-focus #filmx .panel--work .swipe-ui__btn { width: 34px; height: 34px; }
+
+/* Skills: every group, with its heading */
+body.is-focus #filmx .skill-groups { display: grid !important; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+body.is-focus #filmx .skill-group { display: block !important; }
+body.is-focus #filmx .skill-group h3 { display: block !important; margin-bottom: 7px; }
+body.is-focus #filmx .skill-group ul { display: flex !important; flex-wrap: wrap; gap: 5px; }
+body.is-focus #filmx .chip { display: inline-block !important; font-size: 12px; padding: 5px 10px; }
+
+/* Résumé: the whole paper, scrollable */
+body.is-focus #filmx .panel--resume { max-height: none; overflow: visible; padding: 0 !important; background: none !important; }
+body.is-focus #filmx .fpaper { max-height: 52svh; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
+body.is-focus #filmx .fpaper .paper__cols { grid-template-columns: 1fr; gap: 4px; }
+body.is-focus #filmx .fpaper .paper__cols > div, body.is-focus #filmx .fpaper .paper__ach, body.is-focus #filmx .fpaper h3 { display: block !important; }
+body.is-focus #filmx .fpaper h3 { font-size: 17px; }
+
+/* a quiet cue that a panel has more below */
+body.is-focus #filmx .fp.has-more::after, body.is-focus #filmx .fpaper.has-more::after {
+  content: "Swipe up inside for more"; position: sticky; bottom: -18px; display: block; margin: 10px -16px -18px; padding: 16px 0 8px; text-align: center;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: linear-gradient(transparent, rgba(10, 8, 6, 0.96) 55%); pointer-events: none; }
+body.is-focus #filmx .fpaper.has-more::after { background: linear-gradient(transparent, #f5efe7 55%); color: #b4561c; }
