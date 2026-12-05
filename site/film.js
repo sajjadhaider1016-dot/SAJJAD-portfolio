@@ -223,7 +223,11 @@
       const P = panels[id];
       const [a, b] = F.windows[id];
       const v = clamp(Math.min((t - a) / fade, (b - t) / fade));
-      if (Math.abs(v - P.vis) > 0.002 || (v === 0) !== (P.vis === 0)) {
+      if (L.focus) {                       // phones: two states, CSS does the motion
+        const on = v > 0.02;
+        if (on !== P.on) { P.on = on; P.vis = on ? 1 : 0; P.el.style.opacity = on ? "1" : "0"; P.el.style.setProperty("--p", on ? "1" : "0"); P.el.classList.toggle("is-on", on); }
+        P.vis = v;
+      } else if (Math.abs(v - P.vis) > 0.002 || (v === 0) !== (P.vis === 0)) {
         P.vis = v;
         P.el.style.opacity = v.toFixed(3);
         P.el.style.setProperty("--p", easeOut(v).toFixed(3));
@@ -291,8 +295,10 @@
 
   const hint = $("#scrollHint");
   let lastPast = -1, lastChapter = "";
+  let SY = window.scrollY;
+  window.addEventListener("scroll", () => { SY = window.scrollY; }, { passive: true });
   function updateChrome() {
-    const y = window.scrollY;
+    const y = SY;
     if (hint && y > L.vh * 0.15) hint.classList.add("is-off");
     // the pages below slide over the film after the last hold
     const past = clamp((y - L.maxScroll) / (L.vh * 0.85));
@@ -357,10 +363,11 @@
       if (S.ready) video.currentTime = to;
       syncDots(); wake(); return;
     }
+    if (L.focus && (to < from - 0.05 || (to - from) / 4 > 1.9)) { phoneJump(from, to); wake(); return; }
     if (to > from + 0.05) {
       const phone = L.focus;
       const want = opts.duration || (phone ? Math.min(2.0, Math.max(1.1, (to - from) / 5)) : Math.min(3.0, Math.max(1.6, (to - from) / 3.2)));
-      video.playbackRate = Math.min(phone ? 8 : 5, Math.max(1, (to - from) / want));
+      video.playbackRate = Math.min(phone ? 4 : 5, Math.max(1, (to - from) / want));
       D.mode = "play"; D.target = to; D.t0 = performance.now(); D.lastT = from; D.lastMove = D.t0;
       const pr = video.play(); if (pr && pr.catch) pr.catch(() => { D.mode = "seek"; D.from = from; D.t0 = performance.now(); D.dur = 1500; });
     } else {
@@ -368,6 +375,33 @@
       D.mode = "seek"; D.from = from; D.target = to; D.t0 = performance.now(); D.dur = Math.min(L.focus ? 800 : 1100, 400 + Math.abs(from - to) * 40);
     }
     wake();
+  }
+
+  // phones: fade the film out, make a single seek, fade back in (and play the last stretch forward)
+  function phoneJump(from, to) {
+    const stage = $(".stage");
+    const forward = to > from;
+    const land = forward ? Math.max(from, to - 1.9 * 4) : to;    // forward: land ~2 s of 4x playback before the target
+    D.mode = "jump"; video.pause(); video.playbackRate = 1;
+    stage.classList.add("is-cut");
+    setTimeout(() => {
+      S.cur = S.target = land; wake();
+      let done = false;
+      const resume = () => {
+        if (done) return; done = true; video.removeEventListener("seeked", resume);
+        stage.classList.remove("is-cut");
+        if (forward && to > land + 0.05) {
+          video.playbackRate = Math.min(4, Math.max(1, (to - land) / 1.9));
+          D.mode = "play"; D.target = to; D.t0 = performance.now(); D.lastT = land; D.lastMove = D.t0;
+          const pr = video.play(); if (pr && pr.catch) pr.catch(() => { D.mode = "seek"; D.from = land; D.t0 = performance.now(); D.dur = 500; });
+        } else {
+          S.cur = S.target = to; D.mode = "idle"; D.cool = performance.now() + 250; syncDots(); arrived();
+        }
+        wake();
+      };
+      video.addEventListener("seeked", resume);
+      setTimeout(resume, 700);                               // never wait forever on a slow network
+    }, 200);
   }
 
   const atFilm = () => window.scrollY < 4 && !document.body.classList.contains("is-loading") && !document.body.classList.contains("lb-open");
@@ -510,10 +544,12 @@
     const src = filmSrc();
     video.poster = F.poster;
     const ctrl = new AbortController(); LD.abort = ctrl;
-    // after 8 s of downloading, stop waiting for the whole file and stream it instead
-    const slow = setTimeout(() => ctrl.abort("slow"), 8000);
+    // Phones load the small phone film (≈3 MB) completely first, so sped-up playback never waits on
+    // mobile data. Desktop streams (the browser buffers the whole film as it plays).
+    const phone = window.innerWidth <= F.mobileBreakpoint;
+    const slow = setTimeout(() => {}, 0);
     try {
-      if (!F.downloadFirst) throw new Error("stream");   // stream straight away (the browser buffers the whole film as it plays)
+      if (!phone) throw new Error("stream");
       const blob = await fetchWithProgress(src, ctrl.signal);
       clearTimeout(slow);
       if (LD.blobUrl) URL.revokeObjectURL(LD.blobUrl);
@@ -522,8 +558,7 @@
       video.src = LD.blobUrl;
     } catch (e) {
       clearTimeout(slow);
-      if (F.downloadFirst) console.info("[film] full download unavailable, streaming instead:", e && e.message ? e.message : e);
-      if (F.downloadFirst) txt.textContent = "Streaming film";
+      if (phone) console.info("[film] full download failed, streaming instead:", e && e.message ? e.message : e);
       video.src = src;
     }
     video.preload = "auto";

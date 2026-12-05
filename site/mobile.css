@@ -96,3 +96,23 @@ body.is-focus #filmx .fp.has-more::after, body.is-focus #filmx .fpaper.has-more:
   font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
   background: linear-gradient(transparent, rgba(10, 8, 6, 0.96) 55%); pointer-events: none; }
 body.is-focus #filmx .fpaper.has-more::after { background: linear-gradient(transparent, #f5efe7 55%); color: #b4561c; }
+
+/* =====================================================================
+   PHONES — performance
+   The film script only flips panels on/off here; these transitions do
+   the motion on the GPU instead of restyling text every frame.
+   ===================================================================== */
+.filmx .stage .film { transition: opacity 0.2s ease; }
+.filmx .stage.is-cut .film { opacity: 0; }
+body.is-focus #filmx .panel { transition: opacity 0.45s var(--ease), transform 0.6s var(--ease); }
+body.is-focus #filmx .panel > *, body.is-focus #filmx .paper > *, body.is-focus #filmx .paper__cols > * { transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); transition-delay: calc(var(--k, 0) * 60ms); }
+body.is-focus #filmx .panel [data-split] .w > span { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i, 0) * 25ms); }
+/* lighter painting on phones */
+body.is-focus #frameGlow { display: none; }
+body.is-focus #filmx .fp { box-shadow: none; }
+@media (max-width: 860px) {
+  .plist__rows .pc { filter: none !important; }
+  .cm-row { -webkit-mask-image: none; mask-image: none; }
+  .cb__fab::after { animation: none; }
+}
+body.is-focus #filmx .chip { filter: none !important; }

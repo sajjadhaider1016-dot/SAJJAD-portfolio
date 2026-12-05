@@ -31,7 +31,6 @@
     rows.forEach(bindRow);
     window.addEventListener("resize", () => rows.forEach(fill));
     observe();
-    requestAnimationFrame(loop);
   }
 
   // repeat the row's cards until it can loop without a gap
@@ -83,11 +82,11 @@
     row.addEventListener("click", (e) => { if (R.moved) { e.stopPropagation(); e.preventDefault(); R.moved = false; } }, true);
   }
 
-  let visible = false;
+  let visible = false, running = false;
   function observe() {
     new IntersectionObserver((ents) => {
       visible = ents[0].isIntersecting;
-      if (visible) list.classList.add("in");
+      if (visible) { list.classList.add("in"); if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
     }, { threshold: 0.12 }).observe(list);
   }
 
@@ -104,7 +103,7 @@
       R.x = ((R.x % R.setW) + R.setW) % R.setW;
       R.track.style.transform = `translate3d(${-R.x.toFixed(2)}px,0,0)`;
     });
-    requestAnimationFrame(loop);
+    if (visible) requestAnimationFrame(loop); else running = false;
   }
 
   // the count ticks up when the section appears
