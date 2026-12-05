@@ -13,3 +13,6 @@ tools/realesrgan_dl/
 # old drafts and Flow upload photos — keep local
 archive/
 UPLOAD_TO_FLOW/
+
+.vercel
+.env*
