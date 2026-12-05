@@ -513,7 +513,7 @@
     // after 8 s of downloading, stop waiting for the whole file and stream it instead
     const slow = setTimeout(() => ctrl.abort("slow"), 8000);
     try {
-      if (window.innerWidth <= F.mobileBreakpoint) throw new Error("phone: stream");
+      if (!F.downloadFirst) throw new Error("stream");   // stream straight away (the browser buffers the whole film as it plays)
       const blob = await fetchWithProgress(src, ctrl.signal);
       clearTimeout(slow);
       if (LD.blobUrl) URL.revokeObjectURL(LD.blobUrl);
@@ -522,8 +522,8 @@
       video.src = LD.blobUrl;
     } catch (e) {
       clearTimeout(slow);
-      console.info("[film] full download unavailable, streaming instead:", e && e.message ? e.message : e);
-      txt.textContent = "Streaming film";
+      if (F.downloadFirst) console.info("[film] full download unavailable, streaming instead:", e && e.message ? e.message : e);
+      if (F.downloadFirst) txt.textContent = "Streaming film";
       video.src = src;
     }
     video.preload = "auto";
