@@ -522,7 +522,14 @@
     video.preload = "auto";
     video.load();
     try {
-      await waitForData(15000);
+      // slow connections: keep waiting (and retry the stream once) instead of giving up on the film
+      try { await waitForData(20000); }
+      catch (e1) {
+        console.info("[film] still loading, retrying the stream");
+        if (video.src.startsWith("blob:")) video.src = src;
+        video.load();
+        await waitForData(45000);
+      }
       performance.mark("film:data");
       S.duration = video.duration || 0;
       S.ready = true;

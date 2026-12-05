@@ -14,7 +14,8 @@ enc() { # width crf out [gop]
     -filter_complex "[0:v]scale=$1:-2:flags=lanczos,setsar=1[a];[1:v]scale=$1:-2:flags=lanczos,setsar=1[b];[a][b]blend=all_expr='A*0.82+B*0.18',$GRADE,format=yuv420p[v]" \
     -map "[v]" -c:v libx264 -preset slow -crf "$2" -g "${4:-1}" -keyint_min 1 -sc_threshold 0 -tune film -movflags +faststart "$3"
 }
-echo "== desktop 1440w"; enc 1440 "${WEB_CRF:-21}" site/media/film.mp4
+# desktop: a keyframe every half second keeps the file small; seeking stays smooth
+echo "== desktop 1440w"; enc 1440 "${WEB_CRF:-21}" site/media/film.mp4 12
 # phones: 960w (they zoom into the middle of the frame), a keyframe every half second: small file, still quick to seek
 echo "== mobile 960w";   enc 960 "${MOBILE_CRF:-23}" site/media/film_mobile.mp4 12
 "$FFMPEG" -nostdin -hide_banner -loglevel error -y -i site/media/film.mp4 -frames:v 1 -q:v 2 site/media/poster.jpg
